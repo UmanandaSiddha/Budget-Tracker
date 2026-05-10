@@ -11,9 +11,15 @@ import { StackBar } from '../components/charts/StackBar';
 import { ReserveRing } from '../components/charts/ReserveRing';
 import { oklchToHex } from '../theme/oklch';
 
-type Props = { theme: Theme; currency: string; go: (tab: string) => void };
+type Props = {
+  theme: Theme;
+  currency: string;
+  go: (tab: string) => void;
+  dark: boolean;
+  onToggleDark: () => void;
+};
 
-export function HomeScreen({ theme, currency, go }: Props) {
+export function HomeScreen({ theme, currency, go, dark, onToggleDark }: Props) {
   const s = useStore();
   const insets = useSafeAreaInsets();
 
@@ -52,17 +58,38 @@ export function HomeScreen({ theme, currency, go }: Props) {
             Hi, Shivaji
           </Text>
         </View>
-        <View
-          style={{
-            width: 36,
-            height: 36,
-            borderRadius: 18,
-            backgroundColor: theme.accentSoft,
-            alignItems: 'center',
-            justifyContent: 'center',
-          }}
-        >
-          <Text style={{ fontFamily: fonts.uiSemibold, fontSize: 12, color: theme.accentInk }}>SH</Text>
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+          <Pressable
+            onPress={onToggleDark}
+            style={{
+              width: 36,
+              height: 36,
+              borderRadius: 18,
+              backgroundColor: theme.bgInset,
+              borderWidth: 1,
+              borderColor: theme.hairlineSoft,
+              alignItems: 'center',
+              justifyContent: 'center',
+            }}
+          >
+            {dark ? (
+              <Icon.Moon size={14} color={theme.ink2} />
+            ) : (
+              <Icon.Sun size={15} color={theme.ink2} />
+            )}
+          </Pressable>
+          <View
+            style={{
+              width: 36,
+              height: 36,
+              borderRadius: 18,
+              backgroundColor: theme.accentSoft,
+              alignItems: 'center',
+              justifyContent: 'center',
+            }}
+          >
+            <Text style={{ fontFamily: fonts.uiSemibold, fontSize: 12, color: theme.accentInk }}>SH</Text>
+          </View>
         </View>
       </View>
 

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useMemo, useState } from 'react';
 import { View, ActivityIndicator } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
@@ -33,14 +33,20 @@ export default function App() {
     JetBrainsMono_600SemiBold,
   });
 
-  const theme = buildTheme({ dark: false, accentKey: 'amber' });
+  const [dark, setDark] = useState(false);
+  const theme = useMemo(() => buildTheme({ dark, accentKey: 'amber' }), [dark]);
 
   return (
     <SafeAreaProvider>
-      <StatusBar style="dark" />
+      <StatusBar style={dark ? 'light' : 'dark'} />
       {fontsLoaded ? (
         <StoreProvider>
-          <MobileApp theme={theme} currency="₹" />
+          <MobileApp
+            theme={theme}
+            currency="₹"
+            dark={dark}
+            onToggleDark={() => setDark((d) => !d)}
+          />
         </StoreProvider>
       ) : (
         <View style={{ flex: 1, backgroundColor: theme.bg, alignItems: 'center', justifyContent: 'center' }}>
